@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { projects } from '../data';
+import { prefersReducedMotion } from '../motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -9,6 +10,8 @@ function ProjectCard({ project, index }) {
   const cardRef = useRef(null);
 
   const handleMouseMove = (e) => {
+    if (prefersReducedMotion()) return;
+
     const card = cardRef.current;
     if (!card) return;
     const rect = card.getBoundingClientRect();
@@ -24,6 +27,8 @@ function ProjectCard({ project, index }) {
   };
 
   const handleMouseLeave = () => {
+    if (prefersReducedMotion()) return;
+
     gsap.to(cardRef.current, { rotateX: 0, rotateY: 0, duration: 0.6, ease: 'power3.out' });
   };
 
@@ -89,6 +94,8 @@ export default function Projects() {
   const rootRef = useRef(null);
 
   useEffect(() => {
+    if (prefersReducedMotion()) return undefined;
+
     const ctx = gsap.context(() => {
       const cards = gsap.utils.toArray('.project-card');
 

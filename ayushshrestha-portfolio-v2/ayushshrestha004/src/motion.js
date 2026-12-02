@@ -1,4 +1,7 @@
 // Lightweight text-scramble animation used by Hero.jsx
+export const prefersReducedMotion = () =>
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 export function scrambleTo(el, targetText, { duration = 0.9 } = {}) {
   try {
     if (!el) return;

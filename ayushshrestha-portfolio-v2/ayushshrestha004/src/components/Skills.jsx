@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { skillGroups } from '../data';
+import { prefersReducedMotion } from '../motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -25,6 +26,8 @@ export default function Skills() {
   const rootRef = useRef(null);
 
   useEffect(() => {
+    if (prefersReducedMotion()) return undefined;
+
     const ctx = gsap.context(() => {
       gsap.from('.skill-group', {
         y: 30,

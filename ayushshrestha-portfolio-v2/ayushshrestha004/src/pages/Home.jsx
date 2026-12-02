@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import logo from '../assets/ayush-high-resolution-logo-transparent.png';
 import pp from '../assets/ayush-shrestha.jpeg';
 import { navItems } from '../data';
+import { prefersReducedMotion } from '../motion';
 import Nav from '../components/Nav';
 import SiteFooter from '../components/SiteFooter';
 import Hero from '../components/Hero';
@@ -61,7 +62,9 @@ export default function Home() {
   const scrollToSection = (id) => {
     setMenuOpen(false);
     setTimeout(
-      () => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }),
+      () => document.getElementById(id)?.scrollIntoView({
+        behavior: prefersReducedMotion() ? 'instant' : 'smooth',
+      }),
       menuOpen ? 280 : 0
     );
   };

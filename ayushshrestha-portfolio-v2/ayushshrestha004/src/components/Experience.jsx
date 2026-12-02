@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
+import { prefersReducedMotion } from '../motion';
 
 const HIGHLIGHTS = [
   'Designed and deployed a monitoring stack with Prometheus, Grafana, cAdvisor, and node-exporter across two production servers, with centralized scraping and five automated Grafana email alert rules.',
@@ -13,6 +14,8 @@ export default function Experience() {
   const rootRef = useRef(null);
 
   useEffect(() => {
+    if (prefersReducedMotion()) return undefined;
+
     const ctx = gsap.context(() => {
       gsap.from('.experience-entry', {
         y: 28,

@@ -1,13 +1,14 @@
 import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { prefersReducedMotion } from '../motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
 const STATS = [
-  { value: 1, suffix: '+', label: 'Years Experience' },
-  { value: 10, suffix: '+', label: 'Projects Completed' },
-  { value: 6, suffix: '', label: 'Full-stack Apps Shipped' },
+  { value: 6, suffix: '', label: 'Projects Shown' },
+  { value: 2, suffix: '', label: 'Servers Monitored' },
+  { value: 5, suffix: '', label: 'Email Alert Rules' },
 ];
 
 export default function About({ photo }) {
@@ -15,6 +16,13 @@ export default function About({ photo }) {
   const statRefs = useRef([]);
 
   useEffect(() => {
+    if (prefersReducedMotion()) {
+      statRefs.current.forEach((el, i) => {
+        if (el) el.textContent = `${STATS[i].value}${STATS[i].suffix}`;
+      });
+      return;
+    }
+
     const ctx = gsap.context(() => {
       gsap.from('.about-image-wrapper', {
         x: -40,
@@ -76,9 +84,10 @@ export default function About({ photo }) {
             <div className="about-text">
               <p>
                 I'm a <strong>third-year student</strong> at Malpi International College
-                with an intense passion for{' '}
-                <span className="highlight">DevOps and cloud technologies along with networking</span>.
-                Currently learning about networking and cloud computing, I am deeply fascinated by the intricacies of how systems communicate and scale in the digital realm. Having a strong foundation in networking and cloud computing, I am eager to explore the latest advancements in these fields and contribute to innovative solutions that drive efficiency and reliability in modern software infrastructure. Having done internships in the field of devops, I have gained practical experience in designing and implementing robust network architectures, as well as deploying scalable applications on cloud platforms. I am committed to continuous learning and staying updated with emerging technologies to ensure that I can deliver cutting-edge solutions that meet the evolving needs of businesses and users alike.
+                focused on{' '}
+                <span className="highlight">DevOps, cloud, and networking</span>.
+                My internship gave me hands-on experience with server monitoring,
+                deployment support, and Linux operations.
               </p>
               <p>
                 Alongside that, I build <strong>full-stack products end to end</strong> —
@@ -86,8 +95,8 @@ export default function About({ photo }) {
                 then containerize and ship the whole thing myself.
               </p>
               <p>
-                Beyond the terminal, I'm an aspiring entrepreneur with dreams of creating
-                impactful technology ventures that solve real-world problems.
+                Beyond technology, I'm interested in entrepreneurship and building
+                ventures that solve practical problems.
               </p>
             </div>
 

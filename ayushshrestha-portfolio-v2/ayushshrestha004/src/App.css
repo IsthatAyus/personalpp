@@ -67,6 +67,7 @@ button { font: inherit; border: none; background: none; cursor: pointer; color: 
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
+  .pipeline-trail { display: none; }
 }
 
 :focus-visible {
@@ -425,7 +426,7 @@ button { font: inherit; border: none; background: none; cursor: pointer; color: 
 .menu-overlay { position: fixed; inset: 0; background: rgba(11,14,20,0.3); opacity: 0; pointer-events: none; transition: opacity 0.3s var(--ease); z-index: 999; }
 .menu-overlay-open { opacity: 1; pointer-events: auto; }
 
-@media (max-width: 860px) {
+@media (max-width: 1100px) {
   .nav-links { display: none; }
   .menu-toggle { display: block; }
 }
@@ -545,12 +546,20 @@ button { font: inherit; border: none; background: none; cursor: pointer; color: 
   min-height: 1.4rem;
 }
 .t-cmd { color: #7fd8ff; }
+.t-cmd-static { display: none; color: #a5e1ff; }
+@media (prefers-reduced-motion: reduce) {
+  .t-cmd { display: none; }
+  .t-cmd-static { display: inline; }
+}
 .t-cursor {
   display: inline-block; width: 7px; height: 1em;
   background: var(--accent);
   margin-left: 2px;
   vertical-align: -0.15em;
   animation: blink 1s step-end infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .t-cursor { display: none; }
 }
 @keyframes blink { 50% { opacity: 0; } }
 

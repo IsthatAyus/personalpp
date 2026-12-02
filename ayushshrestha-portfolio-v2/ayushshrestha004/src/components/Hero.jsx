@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
-import { scrambleTo } from '../motion';
+import { prefersReducedMotion, scrambleTo } from '../motion';
 
 const COMMANDS = [
   '$ terraform apply --auto-approve',
@@ -18,6 +18,8 @@ function MiniTerminal() {
 
   useEffect(() => {
     const current = COMMANDS[lineIndex];
+    if (prefersReducedMotion()) return undefined;
+
     let timeout;
     if (phase === 'typing') {
       if (charIndex < current.length) {
@@ -53,6 +55,7 @@ function MiniTerminal() {
       </div>
       <div className="mini-terminal-body">
         <span className="t-cmd">{display}</span>
+        <span className="t-cmd-static">{COMMANDS[0]}</span>
         <span className="t-cursor" />
       </div>
     </div>
@@ -65,6 +68,8 @@ export default function Hero({ scrollToSection }) {
   const primaryBtnRef = useRef(null);
 
   useEffect(() => {
+    if (prefersReducedMotion()) return undefined;
+
     const ctx = gsap.context(() => {
       const nameText = nameRef.current?.dataset?.name ?? nameRef.current?.textContent ?? '';
       if (nameRef.current) nameRef.current.textContent = '';
@@ -130,9 +135,9 @@ export default function Hero({ scrollToSection }) {
         <div className="grid-pattern" />
       </div>
 
-      <div className="status-pill pill-1">✓ Build passing</div>
-      <div className="status-pill pill-2">🚀 Deployed to prod</div>
-      <div className="status-pill pill-3">100% uptime</div>
+      <div className="status-pill pill-1">CI/CD Pipelines</div>
+      <div className="status-pill pill-2">Docker &amp; Kubernetes</div>
+      <div className="status-pill pill-3">Server Monitoring</div>
 
       <div className="hero-content">
         <div className="hero-badge">

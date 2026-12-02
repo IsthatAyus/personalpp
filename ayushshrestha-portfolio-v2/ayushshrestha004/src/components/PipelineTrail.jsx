@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { prefersReducedMotion } from '../motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -21,6 +22,8 @@ export default function PipelineTrail() {
   const nodeRefs = useRef([]);
 
   useEffect(() => {
+    if (prefersReducedMotion()) return undefined;
+
     const rail = railRef.current;
     const fill = fillRef.current;
     const signal = signalRef.current;
