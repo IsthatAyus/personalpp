@@ -22,15 +22,28 @@ export default function Nav({
 
           <div className="nav-links">
             {navItems.map((section, i) => (
-              <a
-                key={section}
-                href={`#${section}`}
-                onClick={(e) => { e.preventDefault(); scrollToSection(section); }}
-                className={`nav-link ${activeSection === section ? 'active' : ''}`}
-              >
-                <span className="nav-number">0{i + 1}.</span>
-                {section}
-              </a>
+              section === 'projects' ? (
+                <Link
+                  key={section}
+                  to="/projects/"
+                  onClick={() => setMenuOpen(false)}
+                  className={`nav-link ${activeSection === section || activePage === 'projects' ? 'active' : ''}`}
+                  aria-current={activePage === 'projects' ? 'page' : undefined}
+                >
+                  <span className="nav-number">0{i + 1}.</span>
+                  {section}
+                </Link>
+              ) : (
+                <a
+                  key={section}
+                  href={`#${section}`}
+                  onClick={(e) => { e.preventDefault(); scrollToSection(section); }}
+                  className={`nav-link ${activeSection === section ? 'active' : ''}`}
+                >
+                  <span className="nav-number">0{i + 1}.</span>
+                  {section}
+                </a>
+              )
             ))}
             {hasBlog && (
               <Link
@@ -68,15 +81,28 @@ export default function Nav({
       <div className={`mobile-menu ${menuOpen ? 'mobile-menu-open' : ''}`} aria-hidden={!menuOpen}>
         <div className="mobile-menu-inner">
           {navItems.map((section, i) => (
-            <a
-              key={section}
-              href={`#${section}`}
-              onClick={(e) => { e.preventDefault(); scrollToSection(section); }}
-              className={`mobile-nav-link ${activeSection === section ? 'active' : ''}`}
-            >
-              <span className="mobile-nav-number">0{i + 1}.</span>
-              {section}
-            </a>
+            section === 'projects' ? (
+              <Link
+                key={section}
+                to="/projects/"
+                onClick={() => setMenuOpen(false)}
+                className={`mobile-nav-link ${activeSection === section || activePage === 'projects' ? 'active' : ''}`}
+                aria-current={activePage === 'projects' ? 'page' : undefined}
+              >
+                <span className="mobile-nav-number">0{i + 1}.</span>
+                {section}
+              </Link>
+            ) : (
+              <a
+                key={section}
+                href={`#${section}`}
+                onClick={(e) => { e.preventDefault(); scrollToSection(section); }}
+                className={`mobile-nav-link ${activeSection === section ? 'active' : ''}`}
+              >
+                <span className="mobile-nav-number">0{i + 1}.</span>
+                {section}
+              </a>
+            )
           ))}
           {hasBlog && (
             <Link

@@ -6,11 +6,10 @@ import { prefersReducedMotion } from '../motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
-function SkillGroup({ icon, category, items }) {
+function SkillGroup({ category, items }) {
   return (
     <div className="skill-group">
       <div className="skill-group-header">
-        <span className="skill-group-icon">{icon}</span>
         <span className="skill-group-category">{category}</span>
       </div>
       <div className="skill-tags">
@@ -54,7 +53,7 @@ export default function Skills() {
           <span className="label-number">04</span>
           <span className="label-text">Skills</span>
         </div>
-        <h2 className="section-title">Tech Stack &amp; Expertise</h2>
+        <h2 className="section-title">Tools and practice</h2>
 
         <div className="skills-grid">
           {skillGroups.map((group) => (

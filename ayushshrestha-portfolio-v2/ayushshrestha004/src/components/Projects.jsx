@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { Link } from 'react-router-dom';
 import { projects } from '../data';
 import { prefersReducedMotion } from '../motion';
 
@@ -85,6 +86,9 @@ function ProjectCard({ project, index }) {
             <span key={tech} className="tech-tag">{tech}</span>
           ))}
         </div>
+        <Link className="project-case-link" to={`/projects/${project.slug}/`}>
+          Read project notes <small aria-hidden="true">→</small>
+        </Link>
       </div>
     </div>
   );
@@ -136,7 +140,7 @@ export default function Projects() {
           <span className="label-number">03</span>
           <span className="label-text">Projects</span>
         </div>
-        <h2 className="section-title">Featured Work</h2>
+        <h2 className="section-title">Selected work</h2>
 
         <div className="projects-grid">
           {projects.map((project, index) => (

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
-import { prefersReducedMotion, scrambleTo } from '../motion';
+import { prefersReducedMotion } from '../motion';
 
 const COMMANDS = [
   '$ terraform apply --auto-approve',
@@ -11,122 +11,116 @@ const COMMANDS = [
 ];
 
 function MiniTerminal() {
-  const [lineIndex, setLineIndex] = useState(0);
-  const [display, setDisplay] = useState('');
-  const [phase, setPhase] = useState('typing');
-  const [charIndex, setCharIndex] = useState(0);
+  const [display, setDisplay] = useState(COMMANDS[0]);
+  const terminalRef = useRef(null);
 
   useEffect(() => {
-    const current = COMMANDS[lineIndex];
     if (prefersReducedMotion()) return undefined;
 
-    let timeout;
-    if (phase === 'typing') {
-      if (charIndex < current.length) {
-        timeout = setTimeout(() => {
-          setDisplay(current.slice(0, charIndex + 1));
-          setCharIndex((c) => c + 1);
-        }, 45);
-      } else {
-        timeout = setTimeout(() => setPhase('erasing'), 1500);
+    let timeoutId;
+    let commandIndex = 0;
+    let charIndex = COMMANDS[0].length;
+    let deleting = true;
+    let isVisible = false;
+    let hasStarted = false;
+
+    const schedule = (delay) => {
+      clearTimeout(timeoutId);
+      if (isVisible && !document.hidden) {
+        timeoutId = window.setTimeout(tick, delay);
       }
-    } else {
-      if (charIndex > 0) {
-        timeout = setTimeout(() => {
-          setDisplay(current.slice(0, charIndex - 1));
-          setCharIndex((c) => c - 1);
-        }, 22);
-      } else {
-        timeout = setTimeout(() => {
-          setLineIndex((i) => (i + 1) % COMMANDS.length);
-          setPhase('typing');
-        }, 0);
+    };
+
+    const tick = () => {
+      const command = COMMANDS[commandIndex];
+
+      if (deleting) {
+        charIndex -= 1;
+        setDisplay(command.slice(0, charIndex));
+        if (charIndex === 0) {
+          deleting = false;
+          commandIndex = (commandIndex + 1) % COMMANDS.length;
+          schedule(250);
+        } else {
+          schedule(22);
+        }
+        return;
       }
-    }
-    return () => clearTimeout(timeout);
-  }, [phase, charIndex, lineIndex]);
+
+      charIndex += 1;
+      setDisplay(command.slice(0, charIndex));
+      if (charIndex === command.length) {
+        deleting = true;
+        schedule(1500);
+      } else {
+        schedule(45);
+      }
+    };
+
+    const observer = new IntersectionObserver(([entry]) => {
+      isVisible = entry.isIntersecting;
+      if (isVisible) {
+        schedule(hasStarted ? 45 : 1500);
+        hasStarted = true;
+      } else {
+        clearTimeout(timeoutId);
+      }
+    });
+    const onVisibilityChange = () => {
+      if (document.hidden) clearTimeout(timeoutId);
+      else schedule(45);
+    };
+
+    observer.observe(terminalRef.current);
+    document.addEventListener('visibilitychange', onVisibilityChange);
+
+    return () => {
+      clearTimeout(timeoutId);
+      observer.disconnect();
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+    };
+  }, []);
 
   return (
-    <div className="mini-terminal">
-      <div className="mini-terminal-bar">
-        <span className="t-dot red" />
-        <span className="t-dot yellow" />
-        <span className="t-dot green" />
-      </div>
-      <div className="mini-terminal-body">
-        <span className="t-cmd">{display}</span>
-        <span className="t-cmd-static">{COMMANDS[0]}</span>
-        <span className="t-cursor" />
-      </div>
-    </div>
+    <figure className="mini-terminal" ref={terminalRef} aria-label="Rotating DevOps command examples">
+      <figcaption className="mini-terminal-bar">
+        <span className="mini-terminal-controls" aria-hidden="true">
+          <span className="t-dot" />
+          <span className="t-dot" />
+          <span className="t-dot" />
+        </span>
+        <span className="mini-terminal-title">ayush@devops:~</span>
+      </figcaption>
+      <pre className="mini-terminal-body">
+        <code className="mini-terminal-command">{display}</code>
+        <span className="t-cursor" aria-hidden="true" />
+      </pre>
+    </figure>
   );
 }
 
 export default function Hero({ scrollToSection }) {
   const rootRef = useRef(null);
-  const nameRef = useRef(null);
-  const primaryBtnRef = useRef(null);
 
   useEffect(() => {
     if (prefersReducedMotion()) return undefined;
 
     const ctx = gsap.context(() => {
-      const nameText = nameRef.current?.dataset?.name ?? nameRef.current?.textContent ?? '';
-      if (nameRef.current) nameRef.current.textContent = '';
-
       const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-
-      tl.from('.hero-badge', { y: 16, opacity: 0, duration: 0.5 })
-        // Name decrypts out of noise instead of just fading up.
-        .call(() => scrambleTo(nameRef.current, nameText, { duration: 0.95 }))
-        .from('.title-role', { y: 24, opacity: 0, duration: 0.6, ease: 'expo.out' }, '-=0.3')
-        .from('.hero-subtitle', { y: 20, opacity: 0, duration: 0.55 }, '-=0.35')
-        .from('.mini-terminal', {
-          scaleY: 0, opacity: 0, duration: 0.5, ease: 'power4.out', transformOrigin: 'top',
-        }, '-=0.3')
+      tl.from('.hero-badge', { y: 8, opacity: 0, duration: 0.25 })
+        .from('.title-name', { y: 14, opacity: 0, duration: 0.38 }, '-=0.08')
+        .from('.title-role', { y: 8, opacity: 0, duration: 0.3 }, '-=0.2')
+        .from('.hero-subtitle', { y: 8, opacity: 0, duration: 0.32 }, '-=0.17')
         .from('.hero-cta > *', {
-          y: 16, opacity: 0, scale: 0.92, duration: 0.5, stagger: 0.08, ease: 'back.out(1.6)',
-        }, '-=0.25')
-        .from('.status-pill', {
-          y: 12, opacity: 0, scale: 0.85, duration: 0.5, stagger: 0.12, ease: 'back.out(1.8)',
-        }, '-=0.3');
-
-      // Gentle ambient float for the status pills.
-      gsap.to('.status-pill', {
-        y: '+=10',
-        duration: 3.4,
-        ease: 'sine.inOut',
-        repeat: -1,
-        yoyo: true,
-        stagger: { each: 0.4, from: 'random' },
-      });
-
+          y: 6,
+          opacity: 0,
+          duration: 0.25,
+          stagger: 0.06,
+        }, '-=0.15')
+        .from('.mini-terminal', { y: 10, opacity: 0, duration: 0.35 }, '-=0.25')
+        .from('.scroll-indicator', { scaleY: 0, duration: 0.3 }, '-=0.2');
     }, rootRef);
-
-    // Magnetic pull on the primary CTA — outside gsap.context since it's
-    // a live listener, not a one-off tween to revert.
-    const btn = primaryBtnRef.current;
-    let onMove, onLeave;
-    if (btn) {
-      const strength = 0.4;
-      onMove = (e) => {
-        const rect = btn.getBoundingClientRect();
-        const relX = e.clientX - (rect.left + rect.width / 2);
-        const relY = e.clientY - (rect.top + rect.height / 2);
-        gsap.to(btn, { x: relX * strength, y: relY * strength, duration: 0.35, ease: 'power2.out' });
-      };
-      onLeave = () => gsap.to(btn, { x: 0, y: 0, duration: 0.5, ease: 'elastic.out(1, 0.4)' });
-      btn.addEventListener('mousemove', onMove);
-      btn.addEventListener('mouseleave', onLeave);
-    }
-
-    return () => {
-      ctx.revert();
-      if (btn) {
-        btn.removeEventListener('mousemove', onMove);
-        btn.removeEventListener('mouseleave', onLeave);
-      }
-    };
+    return () => ctx.revert();
   }, []);
 
   return (
@@ -135,43 +129,34 @@ export default function Hero({ scrollToSection }) {
         <div className="grid-pattern" />
       </div>
 
-      <div className="status-pill pill-1">CI/CD Pipelines</div>
-      <div className="status-pill pill-2">Docker &amp; Kubernetes</div>
-      <div className="status-pill pill-3">Server Monitoring</div>
-
       <div className="hero-content">
-        <div className="hero-badge">
-          <span className="status-dot" />
-          Available for opportunities
+        <div className="hero-copy">
+          <div className="hero-badge">
+            <span className="status-dot" />
+            Available for opportunities
+          </div>
+
+          <h1 className="hero-title">
+            <span className="hero-title-line title-name">Ayush Shrestha</span>
+            <span className="hero-title-line title-role">DevOps Engineer &amp; Full-stack Developer</span>
+          </h1>
+
+          <p className="hero-subtitle">
+            I design reliable infrastructure and build the products that run on it —
+            from CI/CD pipelines to the applications they ship.
+          </p>
+
+          <div className="hero-cta">
+            <button onClick={() => scrollToSection('projects')} className="btn btn-primary">
+              View projects
+            </button>
+            <a href="/Ayush_Shrestha_Resume.pdf" className="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+              Download resume
+            </a>
+          </div>
         </div>
-
-        <h1 className="hero-title">
-          <span className="hero-title-line title-name" data-name="Ayush Shrestha" ref={nameRef}>Ayush Shrestha</span>
-          <span className="hero-title-line title-role">DevOps Engineer &amp; Fullstack Developer</span>
-        </h1>
-
-        <p className="hero-subtitle">
-          I design reliable infrastructure and build the products that run on it —
-          from CI/CD pipelines to the apps they ship.
-        </p>
 
         <MiniTerminal />
-
-        <div className="hero-cta">
-          <button
-            onClick={() => scrollToSection('projects')}
-            className="btn btn-primary"
-            ref={primaryBtnRef}
-          >
-            View Projects
-          </button>
-          <a href="/Ayush_Shrestha_Resume.pdf" className="btn btn-secondary" target="_blank" rel="noopener noreferrer">
-            Download Resume
-          </a>
-          <button onClick={() => scrollToSection('contact')} className="btn btn-outline">
-            Contact
-          </button>
-        </div>
       </div>
 
       <div className="hero-scroll">

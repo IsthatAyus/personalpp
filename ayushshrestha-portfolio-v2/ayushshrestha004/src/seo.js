@@ -1,6 +1,7 @@
 // One place that decides the <title>, description, canonical, social tags and
 // structured data for every URL. Used at build time (prerender) and in the browser.
 import { posts, getPost } from './blog/posts';
+import { projects } from './data';
 
 export const SITE = {
   url: 'https://ayushshrestha004.com.np',
@@ -86,6 +87,42 @@ export function metaFor(pathname) {
       image: SITE.ogImage,
       noindex: posts.length === 0, // an empty blog page should not be indexed
       pageJsonLd: null,
+    };
+  }
+
+  if (path === '/projects') {
+    return {
+      title: 'Projects | Ayush Shrestha',
+      description: 'Full-stack, DevOps, frontend and game projects by Ayush Shrestha.',
+      canonical: `${SITE.url}/projects/`,
+      type: 'website',
+      image: SITE.ogImage,
+      noindex: false,
+      pageJsonLd: null,
+    };
+  }
+
+  const projectMatch = path.match(/^\/projects\/([^/]+)$/);
+  const project = projectMatch && projects.find((item) => item.slug === projectMatch[1]);
+  if (project) {
+    const url = `${SITE.url}/projects/${project.slug}/`;
+    return {
+      title: `${project.title} | Projects by Ayush Shrestha`,
+      description: project.description,
+      canonical: url,
+      type: 'article',
+      image: SITE.ogImage,
+      noindex: false,
+      pageJsonLd: {
+        '@context': 'https://schema.org',
+        '@type': 'CreativeWork',
+        name: project.title,
+        description: project.description,
+        url,
+        author: { '@id': `${SITE.url}/#person` },
+        keywords: project.tech.join(', '),
+        inLanguage: 'en',
+      },
     };
   }
 

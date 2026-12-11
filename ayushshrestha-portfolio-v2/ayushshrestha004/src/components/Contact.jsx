@@ -42,7 +42,7 @@ export default function Contact() {
 
         <div className="contact-content">
           <div className="contact-text">
-            <h2 className="section-title">Let's Build Something Amazing</h2>
+            <h2 className="section-title">Contact Ayush</h2>
             <p>
               I'm always open to discussing new projects, creative ideas, or
               opportunities to be part of your vision. Whether you need DevOps

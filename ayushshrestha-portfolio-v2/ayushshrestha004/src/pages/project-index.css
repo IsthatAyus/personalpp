@@ -1,0 +1,257 @@
+.project-index-page {
+  width: min(100%, 68rem);
+  margin: 0 auto;
+  color: var(--ink);
+}
+
+.project-index-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: thin solid var(--border);
+}
+
+.project-index-intro {
+  max-width: 46rem;
+}
+
+.project-index-kicker,
+.project-index-count,
+.project-register-number,
+.project-register-meta,
+.project-register-stack {
+  font-family: var(--font-mono);
+}
+
+.project-index-kicker {
+  color: var(--accent);
+  font-size: 0.75rem;
+}
+
+.project-index-intro h1 {
+  margin-top: 0.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 6vw, 4rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+
+.project-index-intro > p:last-child {
+  max-width: 52ch;
+  margin-top: 0.75rem;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+.project-index-count {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding-bottom: 0.5rem;
+  color: var(--ink-soft);
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+.project-index-count strong {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.project-register {
+  padding-top: 2rem;
+}
+
+.project-register-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.project-register-heading h2 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.project-register-heading > p {
+  color: var(--ink-soft);
+  font-size: 0.82rem;
+}
+
+.project-register-list {
+  list-style: none;
+  border-top: thin solid var(--border);
+}
+
+.project-register-item {
+  border-bottom: thin solid var(--border);
+}
+
+.project-register-link {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1.55fr) minmax(12rem, 0.75fr) 1rem;
+  align-items: center;
+  gap: 1.5rem;
+  min-height: 8rem;
+  padding: 1.25rem 0.75rem;
+  transition: background-color 0.16s var(--ease);
+}
+
+.project-register-number {
+  align-self: start;
+  padding-top: 0.25rem;
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.project-register-copy {
+  min-width: 0;
+}
+
+.project-register-meta {
+  color: var(--ink-soft);
+  font-size: 0.7rem;
+}
+
+.project-register-copy h3 {
+  margin-top: 0.25rem;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+.project-register-copy > p:last-child {
+  max-width: 68ch;
+  margin-top: 0.35rem;
+  color: var(--ink-soft);
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+
+.project-register-stack {
+  display: grid;
+  gap: 0.35rem;
+  color: var(--ink-soft);
+  font-size: 0.72rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.project-register-stack small {
+  color: var(--ink-soft);
+  font-size: 0.68rem;
+}
+
+.project-register-arrow {
+  justify-self: end;
+  color: var(--accent);
+  font-size: 0.95rem;
+  transition: transform 0.16s var(--ease);
+}
+
+.project-register-link:focus-visible {
+  outline: 0.125rem solid var(--accent);
+  outline-offset: -0.125rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .project-register-link:hover {
+    background-color: var(--bg-alt);
+  }
+
+  .project-register-link:hover .project-register-arrow {
+    transform: translate(0.125rem, -0.125rem);
+  }
+}
+
+@media (max-width: 48rem) {
+  .project-register-link {
+    grid-template-columns: 2rem minmax(0, 1fr) 1rem;
+    gap: 0.75rem 1rem;
+  }
+
+  .project-register-stack {
+    grid-column: 2;
+  }
+
+  .project-register-arrow {
+    grid-column: 3;
+    grid-row: 1;
+  }
+}
+
+@media (max-width: 36rem) {
+  .project-index-header {
+    align-items: flex-start;
+    gap: 1rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .project-index-intro h1 {
+    font-size: clamp(2.5rem, 12vw, 3.25rem);
+  }
+
+  .project-index-intro > p:last-child {
+    font-size: 0.88rem;
+  }
+
+  .project-index-count {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+    padding-top: 1.75rem;
+  }
+
+  .project-index-count strong {
+    font-size: 1.5rem;
+  }
+
+  .project-register {
+    padding-top: 1.5rem;
+  }
+
+  .project-register-heading {
+    display: block;
+  }
+
+  .project-register-heading > p {
+    margin-top: 0.25rem;
+  }
+
+  .project-register-link {
+    grid-template-columns: 1.75rem minmax(0, 1fr) 0.75rem;
+    gap: 0.5rem 0.75rem;
+    padding: 1rem 0.25rem;
+  }
+
+  .project-register-copy h3 {
+    font-size: 1.1rem;
+  }
+
+  .project-register-copy > p:last-child {
+    font-size: 0.78rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-register-link,
+  .project-register-arrow {
+    transition: none;
+  }
+}

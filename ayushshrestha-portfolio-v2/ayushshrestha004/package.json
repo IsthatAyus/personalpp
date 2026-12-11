@@ -11,6 +11,10 @@
     "build:spa": "vite build"
   },
   "dependencies": {
+    "@astryxdesign/core": "^0.7.19",
+    "@astryxdesign/theme-neutral": "^0.7.19",
+    "@gsap/react": "^2.1.2",
+    "@stylexjs/stylex": "^0.19.2",
     "gsap": "^3.13.0",
     "marked": "^18.3.0",
     "prop-types": "^15.8.1",
@@ -19,6 +23,7 @@
     "react-router-dom": "^7.18.7"
   },
   "devDependencies": {
+    "@astryxdesign/cli": "^0.7.19",
     "@eslint/js": "^9.39.1",
     "@types/react": "^19.2.5",
     "@types/react-dom": "^19.2.3",

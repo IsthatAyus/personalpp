@@ -6,7 +6,7 @@ import SiteFooter from './SiteFooter';
 import { posts } from '../blog/posts';
 import '../blog/blog.css';
 
-export default function BlogLayout({ children }) {
+export default function BlogLayout({ children, activePage = 'blog' }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const navigate = useNavigate();
   const hasBlog = posts.length > 0;
@@ -31,7 +31,7 @@ export default function BlogLayout({ children }) {
         setMenuOpen={setMenuOpen}
         scrollToSection={scrollToSection}
         hasBlog={hasBlog}
-        activePage="blog"
+        activePage={activePage}
       />
 
       <main className="blog-page">{children}</main>

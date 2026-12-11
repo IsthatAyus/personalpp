@@ -26,37 +26,28 @@ export default function BlogIndex() {
       <div className="blog-container">
         <section className="blog-intro" aria-labelledby="blog-heading">
           <div className="blog-intro-copy">
-            <p className="blog-eyebrow"><span aria-hidden="true">✦</span> THE NOTEBOOK</p>
+            <p className="blog-intro-label">Build notes</p>
             <h1 className="blog-heading" id="blog-heading">
-              Ideas, builds <span>&amp; lessons learned.</span>
+              Notes from the systems I build
             </h1>
             <p className="blog-lede">
-              Hey, I’m Ayush. I write about the things I build, the tools I’m exploring,
-              and the little lessons that make the next project better.
-            </p>
-            <p className="blog-count">
-              <span className="blog-count-dot" aria-hidden="true" />
-              {posts.length} {posts.length === 1 ? 'story' : 'stories'} to explore
+              DevOps and full-stack work, from running AWS locally to monitoring Docker
+              hosts and automating web hosting
             </p>
           </div>
           <div className="blog-profile">
             <img src={profilePhoto} alt="Ayush Shrestha" />
-            <span className="blog-profile-note">written with ☕ &amp; curiosity</span>
           </div>
         </section>
 
         <section className="blog-discovery" aria-labelledby="discovery-heading">
           <div className="blog-discovery-heading">
-            <div>
-              <p className="blog-section-kicker">PICK A PATH</p>
-              <h2 id="discovery-heading">Find your next read</h2>
-            </div>
+            <h2 id="discovery-heading">Browse stories</h2>
             <label className="blog-search">
-              <span className="blog-search-icon" aria-hidden="true">⌕</span>
               <span className="sr-only">Search stories</span>
               <input
                 type="search"
-                placeholder="Search stories..."
+                placeholder="Search stories"
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
               />
@@ -72,7 +63,7 @@ export default function BlogIndex() {
                 aria-pressed={activeTag === tag}
                 onClick={() => setActiveTag(tag)}
               >
-                {tag === 'All' ? '✦ All stories' : tag}
+                {tag === 'All' ? 'All stories' : tag}
               </button>
             ))}
           </div>
@@ -80,15 +71,13 @@ export default function BlogIndex() {
 
         {posts.length === 0 ? (
           <div className="blog-empty-state">
-            <span className="blog-empty-icon" aria-hidden="true">✎</span>
-            <h2>Fresh stories are brewing</h2>
-            <p>There’s nothing here just yet. Check back soon for notes from my latest builds.</p>
+            <h2>No posts yet</h2>
+            <p>New build notes will appear here.</p>
           </div>
         ) : filteredPosts.length === 0 ? (
           <div className="blog-empty-state">
-            <span className="blog-empty-icon" aria-hidden="true">⌕</span>
             <h2>No stories found</h2>
-            <p>Try another search or clear your topic filter to see all the stories.</p>
+            <p>Try another search or clear the topic filter.</p>
             <button
               type="button"
               className="blog-reset"
@@ -101,7 +90,7 @@ export default function BlogIndex() {
           <section className="blog-results" aria-labelledby="results-heading">
             <div className="blog-results-heading">
               <h2 id="results-heading">
-                {query || activeTag !== 'All' ? 'Your matches' : 'Fresh from the notebook'}
+                {query || activeTag !== 'All' ? 'Matching stories' : 'Latest stories'}
               </h2>
               <span>{filteredPosts.length} {filteredPosts.length === 1 ? 'story' : 'stories'}</span>
             </div>
